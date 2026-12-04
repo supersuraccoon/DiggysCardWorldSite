@@ -9,23 +9,15 @@
     /* ---------- 挖矿外框 ---------- */
     mine: {
       cols: 8,
-      rows: 9,
+      rows: 11,
       tile: 90,
-      gridTop: 150,
+      gridTop: 131,        // 顶部 HUD 109px，下方格子 11 行 × 90
       durabilityMax: 100,      // 镐耐久上限（系统表占位 100）
       digCost: 1,              // 挖一格扣的耐久（普通土）
       monsterRate: 0.13,       // 每格藏怪物的概率
       redRate: 0.14,           // 红晶概率
       blueRate: 0.07,          // 蓝晶概率
       guaranteeEarlyMonsters: 2, // 前 3 行里保证放几只怪，开局很快能验到战斗
-    },
-
-    /* ---------- 三角克制：土 > 水 > 火 > 土 ---------- */
-    elements: {
-      names: { earth: '土', water: '水', fire: '火' },
-      beats: { earth: 'water', water: 'fire', fire: 'earth' }, // key 克制 value
-      strong: 1.3,   // 克制倍率
-      weak: 0.8,     // 被克制倍率
     },
 
     /* ---------- 战斗 ---------- */
@@ -44,10 +36,10 @@
       timing: { intro: 700, playerAct: 650, enemyAct: 700, gap: 250, ko: 500, recruitShake: 450, end: 500 },
     },
 
-    /* 同一模板：所有怪物/伙伴共用下面的数值，只在 species 里换名字、属性、贴图 */
+    /* 同一模板：所有怪物/伙伴共用下面的数值，只在 species 里换名字、技能名、贴图 */
     template: {
-      enemy: { hp: 90, atk: 5 },
-      partner: { hp: 56, atk: 8 },
+      enemy: { hp: 90, atk: 5, lv: 3 },   // lv 只用来显示（设计稿有 Lv），不参与数值
+      partner: { hp: 56, atk: 8, lv: 5 },
     },
 
     /* ---------- 逃跑（建议，待定） ---------- */
@@ -73,15 +65,16 @@
 
     /* ---------- 物种（套同一模板，换名字/属性/贴图） ---------- */
     species: {
-      mole:        { name: '黄鼹鼠',   el: 'earth', img: 'img/mole.png',        skill: '挖地冲拳' },
-      duck:        { name: '黄头鸭',   el: 'water', img: 'img/duck.png',        skill: '水花拍击' },
-      dust_bunny:  { name: '土豆玩偶', el: 'earth', img: 'img/dust_bunny.png',  skill: '滚土团' },
-      toilet:      { name: '点赞厕所', el: 'water', img: 'img/toilet.png',      skill: '大冲水' },
-      alarm_clock: { name: '生气闹钟', el: 'fire',  img: 'img/alarm_clock.png', skill: '狂响' },
-      crab:        { name: '弹簧螃蟹', el: 'earth', img: 'img/crab.png',        skill: '夹夹弹' },
-      yarn_cat:    { name: '毛球猫',   el: 'fire',  img: 'img/yarn_cat.png',    skill: '乱线缠' },
+      // img = 正面（当敌人用），back = 背影（当我方伙伴用，Imagine 按同风格出的）
+      duck:        { name: '黄头鸭',   img: 'img/duck.png',        back: 'img2/back_duck.png',        skill: '水花拍击' },
+      yarn_cat:    { name: '毛球猫',   img: 'img/yarn_cat.png',    back: 'img2/back_yarn_cat.png',    skill: '乱线缠' },
+      dust_bunny:  { name: '土豆玩偶', img: 'img/dust_bunny.png',  back: 'img2/back_dust_bunny.png',  skill: '滚土团' },
+      toilet:      { name: '点赞厕所', img: 'img/toilet.png',      back: 'img2/back_toilet.png',      skill: '大冲水' },
+      alarm_clock: { name: '生气闹钟', img: 'img/alarm_clock.png', back: 'img2/back_alarm_clock.png', skill: '狂响' },
+      crab:        { name: '弹簧螃蟹', img: 'img/crab.png',        back: 'img2/back_crab.png',        skill: '夹夹弹' },
     },
     enemyPool: ['dust_bunny', 'toilet', 'alarm_clock', 'crab'],
-    startTeam: ['mole', 'duck'], // 出发带 2 只，队伍上限 3，第 3 格留给收服
+    startTeam: ['duck', 'yarn_cat'], // 出发带 2 只，队伍上限 3，第 3 格留给收服；黄鼹鼠是站在后面的矿工，不上场
+    trainer: { name: '黄鼹鼠', img: 'img/mole.png' },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -12,18 +12,11 @@
     };
   };
 
-  DM.elemMult = function (cfg, att, def) {
-    const E = cfg.elements;
-    if (E.beats[att] === def) return E.strong;
-    if (E.beats[def] === att) return E.weak;
-    return 1;
-  };
-
   DM.makeUnit = function (cfg, id, side, hpPct) {
     const sp = cfg.species[id];
     const t = cfg.template[side === 'enemy' ? 'enemy' : 'partner'];
     const maxHp = t.hp;
-    return { id, name: sp.name, el: sp.el, img: sp.img, skill: sp.skill, atk: t.atk, maxHp, hp: Math.max(1, Math.round(maxHp * (hpPct == null ? 1 : hpPct))) };
+    return { id, name: sp.name, img: sp.img, back: sp.back, skill: sp.skill, lv: t.lv, atk: t.atk, maxHp, hp: Math.max(1, Math.round(maxHp * (hpPct == null ? 1 : hpPct))) };
   };
 
   DM.recruitChance = function (cfg, enemy) {
@@ -53,19 +46,18 @@
     function intentFor(s) {
       return (s.enemyTurns + 1) % B.enemyHeavyEvery === 0 ? 'heavy' : 'normal';
     }
-    function dmgCalc(atk, mult, em) {
+    function dmgCalc(atk, mult) {
       const v = 1 + (rng() * 2 - 1) * B.dmgVariance;
-      return Math.max(1, Math.round(atk * mult * em * v));
+      return Math.max(1, Math.round(atk * mult * v));
     }
     function anyAlive() { return team.some((u) => u.hp > 0); }
 
     function enemyAct(ev) {
       const me = team[b.active];
       const heavy = b.intent === 'heavy';
-      const em = DM.elemMult(cfg, b.enemy.el, me.el);
-      const dmg = dmgCalc(b.enemy.atk, heavy ? B.enemyHeavyMult : 1, em);
+      const dmg = dmgCalc(b.enemy.atk, heavy ? B.enemyHeavyMult : 1);
       me.hp = Math.max(0, me.hp - dmg);
-      ev.push({ t: 'hit', side: 'player', dmg, em, heavy, name: heavy ? b.enemy.skill : '攻击', actor: b.enemy.name, hp: me.hp, maxHp: me.maxHp });
+      ev.push({ t: 'hit', side: 'player', dmg, heavy, name: heavy ? b.enemy.skill : '攻击', actor: b.enemy.name, hp: me.hp, maxHp: me.maxHp });
       b.enemyTurns++;
       if (me.hp <= 0) {
         ev.push({ t: 'ko', side: 'player', name: me.name });
@@ -100,10 +92,9 @@
           if (!b.canSkill()) return ev;
           b.energy -= B.skillCost;
         }
-        const em = DM.elemMult(cfg, me.el, b.enemy.el);
-        const dmg = dmgCalc(me.atk, kind === 'skill' ? B.skillMult : 1, em);
+        const dmg = dmgCalc(me.atk, kind === 'skill' ? B.skillMult : 1);
         b.enemy.hp = Math.max(0, b.enemy.hp - dmg);
-        ev.push({ t: 'hit', side: 'enemy', dmg, em, skill: kind === 'skill', name: kind === 'skill' ? me.skill : '普攻', actor: me.name, hp: b.enemy.hp, maxHp: b.enemy.maxHp });
+        ev.push({ t: 'hit', side: 'enemy', dmg, skill: kind === 'skill', name: kind === 'skill' ? me.skill : '普攻', actor: me.name, hp: b.enemy.hp, maxHp: b.enemy.maxHp });
         if (b.enemy.hp <= 0) {
           ev.push({ t: 'ko', side: 'enemy', name: b.enemy.name });
           b.over = true; b.result = 'win'; ev.push({ t: 'end', result: 'win' });
