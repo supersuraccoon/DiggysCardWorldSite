@@ -79,7 +79,17 @@ header.top{position:sticky;top:0;z-index:3;background:#fffaf2;border-bottom:1px 
 #sub-partner .tabs{display:flex;flex-wrap:wrap;gap:8px}
 #sub-partner .tab{font:inherit;border:1px solid #d8cbb6;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
 #sub-partner .tab.on{background:#3f4a38;color:#fff;border-color:#3f4a38}
-</style></head><body>
+</style><style id="t53-view-style">
+#t53-viewbar{position:sticky;top:0;z-index:6;display:flex;gap:10px;align-items:center;padding:10px 18px;background:#efe6d6;border-bottom:1px solid #dccdb4}
+#t53-viewbar .t53-view{font:inherit;font-size:18px;font-weight:700;border:2px solid #8a6a45;background:#fff;color:#6b4f2c;border-radius:12px;padding:8px 28px;cursor:pointer}
+#t53-viewbar .t53-view.on{background:#8a6a45;color:#fff}
+#t53-types{display:block;width:100%;border:0;height:calc(100vh - 62px)}
+#t53-types[hidden]{display:none}
+body.t53-types>header.top,body.t53-types>main.pane{display:none!important}
+body>header.top{top:var(--t53-barh,58px)}
+</style>
+</head><body>
+<div id="t53-viewbar"><button type="button" class="t53-view on" data-view="skills">技能数值</button><button type="button" class="t53-view" data-view="types">属性对照</button></div>
 <header class="top"><div class="cats"><button type="button" class="cat on" data-cat="enemy">敌人</button><button type="button" class="cat" data-cat="partner">伙伴</button></div>
 <div class="subnav" id="sub-enemy"><p class="lead">一次只看一个世界。普通攻击造成攻击力 100% 的伤害，技能直接伤害高于普通攻击。稀有怪技能不带效果；史诗怪 2 个技能里 1 个带效果；传奇怪 3 个技能里 2 个带效果。</p><div class="tabs etabs"><button type="button" class="tab" data-world="world1">草原</button><button type="button" class="tab" data-world="world2">秋林</button><button type="button" class="tab" data-world="world3">沙漠</button><button type="button" class="tab" data-world="world4">冰原</button><button type="button" class="tab" data-world="world5">深海</button><button type="button" class="tab" data-world="world6">晶洞</button><button type="button" class="tab" data-world="world7">熔岩</button><button type="button" class="tab" data-world="world8">星空</button><button type="button" class="tab" data-world="dungeon">地下城</button></div></div>
 <div class="subnav" id="sub-partner" hidden><p class="lead">第二版。普通攻击造成攻击力 100% 的伤害，技能直接伤害高于普通攻击。每个战斗技能都是该角色专属的动画，不与其他角色共用。伙伴按稀有度：普通只有挖矿技能；稀有 1 个战斗技能（不带效果）+ 1 个挖矿；史诗 2 个战斗（其中 1 个带效果）+ 1 个挖矿；传奇 3 个战斗（其中 2 个带效果）+ 2 个挖矿。队长黄鼹鼠：保留三连抓、地刺，去掉陀螺，另加终极「地龙破」。乌鸦绝招之一为「超级笑话」。数值为设计稿，未接入游戏。</p><div class="tabs ptabs"><button type="button" class="tab on" data-rarity="captain">队长</button><button type="button" class="tab" data-rarity="legend">传奇</button><button type="button" class="tab" data-rarity="epic">史诗</button><button type="button" class="tab" data-rarity="rare">稀有</button><button type="button" class="tab" data-rarity="common">普通</button></div></div>
@@ -103,4 +113,24 @@ const h=location.hash.slice(1).split('/');
 if(h[0]==='partner'){showCat('partner');showRarity(psecs.some(s=>s.dataset.rarity===h[1])?h[1]:cur.rarity);showWorld('world1');}
 else{showCat('enemy');showWorld(esecs.some(s=>s.dataset.world===(h[0]==='enemy'?h[1]:h[0]))?(h[0]==='enemy'?h[1]:h[0]):'world1');showRarity(cur.rarity);}
 })();
-</script></body></html>
+</script><iframe id="t53-types" title="属性对照" hidden></iframe>
+<script id="t53-view-script">
+(function(){
+var bar=document.getElementById('t53-viewbar'),btns=[].slice.call(bar.querySelectorAll('.t53-view')),fr=document.getElementById('t53-types');
+function size(){var h=bar.offsetHeight;fr.style.height='calc(100vh - '+h+'px)';document.documentElement.style.setProperty('--t53-barh',h+'px');}
+function setView(v,push){
+ var t=v==='types';
+ if(t&&!fr.getAttribute('src'))fr.setAttribute('src','types/index.html');
+ document.body.classList.toggle('t53-types',t);
+ fr.hidden=!t;
+ btns.forEach(function(b){b.classList.toggle('on',(b.dataset.view==='types')===t);});
+ size();
+ if(push){try{history.replaceState(null,'',location.pathname+location.search+(t?'#types':(location.hash==='#types'?'':location.hash)));}catch(e){}}
+ if(!t)window.scrollTo(0,0);
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view,true);});});
+window.addEventListener('resize',size);
+setView(location.hash==='#types'?'types':'skills',false);
+})();
+</script>
+</body></html>
