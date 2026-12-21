@@ -46,6 +46,22 @@ tr.evo{background:#fff6e0}
 .gif{max-width:96px;max-height:72px;image-rendering:auto}
 footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:center}
 </style>
+<style id="sfx-style">
+/* 技能音效播放按钮（手绘铅笔风） */
+.sfx-btn{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:30px;height:30px;min-width:30px;margin:0 0 0 6px;padding:0;border:1.6px solid #4a4338;border-radius:48% 52% 46% 54% / 54% 47% 53% 46%;background:#fffaf0;color:#3f4a38;cursor:pointer;box-shadow:1px 1.5px 0 rgba(74,67,56,.35);line-height:1;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}
+.sfx-btn:hover{background:#f6ecd9}
+.sfx-btn:active{transform:translate(1px,1px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.sfx-btn:focus-visible{outline:2px dashed #8a6a45;outline-offset:2px}
+.sfx-btn svg{width:15px;height:15px;display:block;pointer-events:none}
+.sfx-btn .sfx-stop{display:none}
+.sfx-btn .sfx-play{fill:#3f4a38;stroke:#3f4a38;stroke-width:1.2;stroke-linejoin:round}
+.sfx-btn .sfx-stop{fill:#fffaf0}
+.sfx-btn.playing{background:#3f4a38;border-color:#2b261f}
+.sfx-btn.playing .sfx-play{display:none}
+.sfx-btn.playing .sfx-stop{display:block}
+td:has(> .sfx-btn){white-space:nowrap}
+@media (max-width:700px){.sfx-btn{width:36px;height:36px;min-width:36px}.sfx-btn svg{width:17px;height:17px}}
+</style>
 </head><body>
 <header class="top">
   <h1>DiggyMiner 伙伴总览</h1>
@@ -85,7 +101,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子耐久</td><td>挖矿被动</td><td>提高本局镐子耐久上限 20 点。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子耐久<button type="button" class="sfx-btn" data-sfx="sfx/m_pickaxe.mp3" data-sfx-id="m_pickaxe" data-sfx-name="镐子耐久" aria-label="播放音效：镐子耐久" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>提高本局镐子耐久上限 20 点。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -95,21 +111,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>三连抓</b><div class="muted">已有</div></td>
+              <td><b>三连抓</b><button type="button" class="sfx-btn" data-sfx="sfx/claw.mp3" data-sfx-id="claw" data-sfx-name="三连抓" aria-label="播放音效：三连抓" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续抓击 3 次，每次造成攻击力 60% 的伤害，合计攻击力 180%。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/mole__claw.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>地刺</b><div class="muted">已有</div></td>
+              <td><b>地刺</b><button type="button" class="sfx-btn" data-sfx="sfx/spike.mp3" data-sfx-id="spike" data-sfx-name="地刺" aria-label="播放音效：地刺" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 150% 的伤害。并施加破甲：2 回合，受击时额外受到 4 点伤害。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/mole__spike.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>地龙破</b><div class="muted">已有</div></td>
+              <td><b>地龙破</b><button type="button" class="sfx-btn" data-sfx="sfx/mole_earth_dragon.mp3" data-sfx-id="mole_earth_dragon" data-sfx-name="地龙破" aria-label="播放音效：地龙破" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 200% 的伤害。并施加眩晕：1 回合不能出手。同时施加虚弱：2 回合，攻击力 -2。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -148,7 +164,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围<button type="button" class="sfx-btn" data-sfx="sfx/m_bomb_range.mp3" data-sfx-id="m_bomb_range" data-sfx-name="炸弹范围" aria-label="播放音效：炸弹范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -158,7 +174,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>刺球滚撞</b><div class="muted">已接入游戏</div></td>
+              <td><b>刺球滚撞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_hedgehog_hedgehog_spike_roll.mp3" data-sfx-id="p_hedgehog_hedgehog_spike_roll" data-sfx-name="刺球滚撞" aria-label="播放音效：刺球滚撞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -197,7 +213,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>埋雷矿</td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>埋雷矿<button type="button" class="sfx-btn" data-sfx="sfx/m_rigged.mp3" data-sfx-id="m_rigged" data-sfx-name="埋雷矿" aria-label="播放音效：埋雷矿" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -207,7 +223,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>鼓腮水弹</b><div class="muted">已接入游戏</div></td>
+              <td><b>鼓腮水弹</b><button type="button" class="sfx-btn" data-sfx="sfx/p_frog_frog_cheek_water.mp3" data-sfx-id="p_frog_frog_cheek_water" data-sfx-name="鼓腮水弹" aria-label="播放音效：鼓腮水弹" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -246,7 +262,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>世界矿概率</td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>世界矿概率<button type="button" class="sfx-btn" data-sfx="sfx/m_world_ore_rate.mp3" data-sfx-id="m_world_ore_rate" data-sfx-name="世界矿概率" aria-label="播放音效：世界矿概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -256,7 +272,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>银杏旋叶</b><div class="muted">已接入游戏</div></td>
+              <td><b>银杏旋叶</b><button type="button" class="sfx-btn" data-sfx="sfx/p_ginkgo_bookmark_ginkgo_spin_leaf.mp3" data-sfx-id="p_ginkgo_bookmark_ginkgo_spin_leaf" data-sfx-name="银杏旋叶" aria-label="播放音效：银杏旋叶" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -295,7 +311,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>宝箱概率<button type="button" class="sfx-btn" data-sfx="sfx/m_chest_rate.mp3" data-sfx-id="m_chest_rate" data-sfx-name="宝箱概率" aria-label="播放音效：宝箱概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -305,7 +321,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>松果连砸</b><div class="muted">已接入游戏</div></td>
+              <td><b>松果连砸</b><button type="button" class="sfx-btn" data-sfx="sfx/p_maple_squirrel_squirrel_pinecone_smash.mp3" data-sfx-id="p_maple_squirrel_squirrel_pinecone_smash" data-sfx-name="松果连砸" aria-label="播放音效：松果连砸" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>连续攻击 3 次，每次造成攻击力 40% 的伤害，合计攻击力 120%。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -344,7 +360,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>加耐久</td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>加耐久<button type="button" class="sfx-btn" data-sfx="sfx/m_durability_up.mp3" data-sfx-id="m_durability_up" data-sfx-name="加耐久" aria-label="播放音效：加耐久" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -354,7 +370,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>枯草冲撞</b><div class="muted">已接入游戏</div></td>
+              <td><b>枯草冲撞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_camel_pup_camel_hay_ram.mp3" data-sfx-id="p_camel_pup_camel_hay_ram" data-sfx-name="枯草冲撞" aria-label="播放音效：枯草冲撞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -393,7 +409,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>下压减慢</td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>下压减慢<button type="button" class="sfx-btn" data-sfx="sfx/m_press_slow.mp3" data-sfx-id="m_press_slow" data-sfx-name="下压减慢" aria-label="播放音效：下压减慢" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -403,7 +419,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>冰面滑撞</b><div class="muted">已接入游戏</div></td>
+              <td><b>冰面滑撞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_slide_penguin_penguin_ice_slide.mp3" data-sfx-id="p_slide_penguin_penguin_ice_slide" data-sfx-name="冰面滑撞" aria-label="播放音效：冰面滑撞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -442,7 +458,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>自动拾取范围<button type="button" class="sfx-btn" data-sfx="sfx/m_auto_pickup_range.mp3" data-sfx-id="m_auto_pickup_range" data-sfx-name="自动拾取范围" aria-label="播放音效：自动拾取范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -452,7 +468,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>水泡弹</b><div class="muted">已接入游戏</div></td>
+              <td><b>水泡弹</b><button type="button" class="sfx-btn" data-sfx="sfx/p_jellyfish_bell_jellyfish_bubble_shot.mp3" data-sfx-id="p_jellyfish_bell_jellyfish_bubble_shot" data-sfx-name="水泡弹" aria-label="播放音效：水泡弹" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -491,7 +507,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>挖矿充能</td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>挖矿充能<button type="button" class="sfx-btn" data-sfx="sfx/m_mining_charge.mp3" data-sfx-id="m_mining_charge" data-sfx-name="挖矿充能" aria-label="播放音效：挖矿充能" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -501,7 +517,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>矿灯闪击</b><div class="muted">已接入游戏</div></td>
+              <td><b>矿灯闪击</b><button type="button" class="sfx-btn" data-sfx="sfx/p_lamp_beetle_lamp_beetle_flash.mp3" data-sfx-id="p_lamp_beetle_lamp_beetle_flash" data-sfx-name="矿灯闪击" aria-label="播放音效：矿灯闪击" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -540,7 +556,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子增强</td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子增强<button type="button" class="sfx-btn" data-sfx="sfx/m_pickaxe_power.mp3" data-sfx-id="m_pickaxe_power" data-sfx-name="镐子增强" aria-label="播放音效：镐子增强" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -550,7 +566,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>熔岩弹</b><div class="muted">已接入游戏</div></td>
+              <td><b>熔岩弹</b><button type="button" class="sfx-btn" data-sfx="sfx/p_lava_slime_lava_slime_shot.mp3" data-sfx-id="p_lava_slime_lava_slime_shot" data-sfx-name="熔岩弹" aria-label="播放音效：熔岩弹" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已接入游戏</div></td>
               <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
               <td>1 级解锁；进化后技能不变</td>
               <td>16</td>
@@ -589,7 +605,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>埋雷矿</td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>埋雷矿<button type="button" class="sfx-btn" data-sfx="sfx/m_rigged.mp3" data-sfx-id="m_rigged" data-sfx-name="埋雷矿" aria-label="播放音效：埋雷矿" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -599,7 +615,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>鳄口咬</b><div class="muted">已有</div></td>
+              <td><b>鳄口咬</b><button type="button" class="sfx-btn" data-sfx="sfx/p_slipper_croc_venom_bite.mp3" data-sfx-id="p_slipper_croc_venom_bite" data-sfx-name="鳄口咬" aria-label="播放音效：鳄口咬" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -645,7 +661,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>加耐久</td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>加耐久<button type="button" class="sfx-btn" data-sfx="sfx/m_durability_up.mp3" data-sfx-id="m_durability_up" data-sfx-name="加耐久" aria-label="播放音效：加耐久" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -655,7 +671,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>沙甲撞</b><div class="muted">已有</div></td>
+              <td><b>沙甲撞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_sand_armadillo_cactus_hug.mp3" data-sfx-id="p_sand_armadillo_cactus_hug" data-sfx-name="沙甲撞" aria-label="播放音效：沙甲撞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -701,7 +717,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围<button type="button" class="sfx-btn" data-sfx="sfx/m_bomb_range.mp3" data-sfx-id="m_bomb_range" data-sfx-name="炸弹范围" aria-label="播放音效：炸弹范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -711,7 +727,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>刺刺雨</b><div class="muted">已有</div></td>
+              <td><b>刺刺雨</b><button type="button" class="sfx-btn" data-sfx="sfx/p_cactus_cup_thorn_storm.mp3" data-sfx-id="p_cactus_cup_thorn_storm" data-sfx-name="刺刺雨" aria-label="播放音效：刺刺雨" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续攻击 3 次，每次造成攻击力 50% 的伤害，合计攻击力 150%。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -757,7 +773,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>下压减慢</td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>下压减慢<button type="button" class="sfx-btn" data-sfx="sfx/m_press_slow.mp3" data-sfx-id="m_press_slow" data-sfx-name="下压减慢" aria-label="播放音效：下压减慢" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -767,7 +783,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>冰锥</b><div class="muted">已有</div></td>
+              <td><b>冰锥</b><button type="button" class="sfx-btn" data-sfx="sfx/p_snowball_pup_ice_spike.mp3" data-sfx-id="p_snowball_pup_ice_spike" data-sfx-name="冰锥" aria-label="播放音效：冰锥" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -813,7 +829,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>钻头耐久</td><td>挖矿被动</td><td>本局钻头多钻 2 格。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>钻头耐久<button type="button" class="sfx-btn" data-sfx="sfx/m_drill_durability.mp3" data-sfx-id="m_drill_durability" data-sfx-name="钻头耐久" aria-label="播放音效：钻头耐久" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局钻头多钻 2 格。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -823,7 +839,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>冰棒棒</b><div class="muted">已有</div></td>
+              <td><b>冰棒棒</b><button type="button" class="sfx-btn" data-sfx="sfx/p_snow_glove_popsicle.mp3" data-sfx-id="p_snow_glove_popsicle" data-sfx-name="冰棒棒" aria-label="播放音效：冰棒棒" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -869,7 +885,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>自动拾取范围<button type="button" class="sfx-btn" data-sfx="sfx/m_auto_pickup_range.mp3" data-sfx-id="m_auto_pickup_range" data-sfx-name="自动拾取范围" aria-label="播放音效：自动拾取范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -879,7 +895,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>哗啦水桶</b><div class="muted">已有</div></td>
+              <td><b>哗啦水桶</b><button type="button" class="sfx-btn" data-sfx="sfx/p_starfish_clip_starfish_splash.mp3" data-sfx-id="p_starfish_clip_starfish_splash" data-sfx-name="哗啦水桶" aria-label="播放音效：哗啦水桶" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -925,7 +941,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>宝箱概率<button type="button" class="sfx-btn" data-sfx="sfx/m_chest_rate.mp3" data-sfx-id="m_chest_rate" data-sfx-name="宝箱概率" aria-label="播放音效：宝箱概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -935,7 +951,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>超声波</b><div class="muted">已有</div></td>
+              <td><b>超声波</b><button type="button" class="sfx-btn" data-sfx="sfx/p_bat_bat_sonic.mp3" data-sfx-id="p_bat_bat_sonic" data-sfx-name="超声波" aria-label="播放音效：超声波" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -981,7 +997,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子增强</td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子增强<button type="button" class="sfx-btn" data-sfx="sfx/m_pickaxe_power.mp3" data-sfx-id="m_pickaxe_power" data-sfx-name="镐子增强" aria-label="播放音效：镐子增强" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -991,7 +1007,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>巨锤砸</b><div class="muted">已有</div></td>
+              <td><b>巨锤砸</b><button type="button" class="sfx-btn" data-sfx="sfx/p_basalt_hammer_basalt_hammer_smash.mp3" data-sfx-id="p_basalt_hammer_basalt_hammer_smash" data-sfx-name="巨锤砸" aria-label="播放音效：巨锤砸" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 150% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -1037,7 +1053,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围<button type="button" class="sfx-btn" data-sfx="sfx/m_bomb_range.mp3" data-sfx-id="m_bomb_range" data-sfx-name="炸弹范围" aria-label="播放音效：炸弹范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1047,7 +1063,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>爆辣弹</b><div class="muted">已有</div></td>
+              <td><b>爆辣弹</b><button type="button" class="sfx-btn" data-sfx="sfx/p_chili_bomb_chili_bomb_blast.mp3" data-sfx-id="p_chili_bomb_chili_bomb_blast" data-sfx-name="爆辣弹" aria-label="播放音效：爆辣弹" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 150% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -1093,7 +1109,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>世界矿概率</td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>世界矿概率<button type="button" class="sfx-btn" data-sfx="sfx/m_world_ore_rate.mp3" data-sfx-id="m_world_ore_rate" data-sfx-name="世界矿概率" aria-label="播放音效：世界矿概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1103,7 +1119,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>星环撞</b><div class="muted">已有</div></td>
+              <td><b>星环撞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_saturn_turtle_saturn_ring_ram.mp3" data-sfx-id="p_saturn_turtle_saturn_ring_ram" data-sfx-name="星环撞" aria-label="播放音效：星环撞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 150% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -1149,7 +1165,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>手雷</td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>手雷<button type="button" class="sfx-btn" data-sfx="sfx/m_grenade.mp3" data-sfx-id="m_grenade" data-sfx-name="手雷" aria-label="播放音效：手雷" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1159,7 +1175,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>小火球</b><div class="muted">已有</div></td>
+              <td><b>小火球</b><button type="button" class="sfx-btn" data-sfx="sfx/p_green_dragon_green_dragon_fireball.mp3" data-sfx-id="p_green_dragon_green_dragon_fireball" data-sfx-name="小火球" aria-label="播放音效：小火球" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。</td>
               <td>1–4 级可用</td>
               <td>22</td>
@@ -1205,7 +1221,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>战后回血</td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>战后回血<button type="button" class="sfx-btn" data-sfx="sfx/m_heal_after_battle.mp3" data-sfx-id="m_heal_after_battle" data-sfx-name="战后回血" aria-label="播放音效：战后回血" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1215,14 +1231,14 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>水花拍</b><div class="muted">已有</div></td>
+              <td><b>水花拍</b><button type="button" class="sfx-btn" data-sfx="sfx/p_white_belly_whale_whale_wave_slap.mp3" data-sfx-id="p_white_belly_whale_whale_wave_slap" data-sfx-name="水花拍" aria-label="播放音效：水花拍" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 170% 的伤害。</td>
               <td>1 级起</td>
               <td>28</td>
               <td><img class="gif" src="gif/white_belly_whale__water_bucket.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>泡泡护盾</b><div class="muted">已有</div></td>
+              <td><b>泡泡护盾</b><button type="button" class="sfx-btn" data-sfx="sfx/p_white_belly_whale_whale_bubble_shield.mp3" data-sfx-id="p_white_belly_whale_whale_bubble_shield" data-sfx-name="泡泡护盾" aria-label="播放音效：泡泡护盾" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>获得护盾 22 点，挡完为止。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>28</td>
@@ -1261,7 +1277,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>挖矿充能</td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>挖矿充能<button type="button" class="sfx-btn" data-sfx="sfx/m_mining_charge.mp3" data-sfx-id="m_mining_charge" data-sfx-name="挖矿充能" aria-label="播放音效：挖矿充能" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1271,14 +1287,14 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>晶片裂</b><div class="muted">已有</div></td>
+              <td><b>晶片裂</b><button type="button" class="sfx-btn" data-sfx="sfx/p_crystal_mole_split.mp3" data-sfx-id="p_crystal_mole_split" data-sfx-name="晶片裂" aria-label="播放音效：晶片裂" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续攻击 3 次，每次造成攻击力 60% 的伤害，合计攻击力 180%。</td>
               <td>1 级起</td>
               <td>28</td>
               <td><img class="gif" src="gif/crystal_mole__split.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>晶刺</b><div class="muted">已有</div></td>
+              <td><b>晶刺</b><button type="button" class="sfx-btn" data-sfx="sfx/p_crystal_mole_crystal_spike.mp3" data-sfx-id="p_crystal_mole_crystal_spike" data-sfx-name="晶刺" aria-label="播放音效：晶刺" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加流血：3 回合，每回合掉 5 点血。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>28</td>
@@ -1317,7 +1333,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>伙伴经验</td><td>挖矿被动</td><td>伙伴经验获得提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>伙伴经验<button type="button" class="sfx-btn" data-sfx="sfx/m_partner_exp.mp3" data-sfx-id="m_partner_exp" data-sfx-name="伙伴经验" aria-label="播放音效：伙伴经验" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>伙伴经验获得提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1327,14 +1343,14 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>彗星坠</b><div class="muted">已有</div></td>
+              <td><b>彗星坠</b><button type="button" class="sfx-btn" data-sfx="sfx/p_comet_wolf_comet_fall.mp3" data-sfx-id="p_comet_wolf_comet_fall" data-sfx-name="彗星坠" aria-label="播放音效：彗星坠" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 180% 的伤害。</td>
               <td>1 级起</td>
               <td>28</td>
               <td><img class="gif" src="gif/comet_wolf__meteor.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>星爪拍</b><div class="muted">已有</div></td>
+              <td><b>星爪拍</b><button type="button" class="sfx-btn" data-sfx="sfx/p_comet_wolf_comet_star_claw.mp3" data-sfx-id="p_comet_wolf_comet_star_claw" data-sfx-name="星爪拍" aria-label="播放音效：星爪拍" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加眩晕：1 回合不能出手。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>28</td>
@@ -1373,7 +1389,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>稀有矿概率</td><td>挖矿被动</td><td>红晶、蓝晶和世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>稀有矿概率<button type="button" class="sfx-btn" data-sfx="sfx/m_rare_ore_rate.mp3" data-sfx-id="m_rare_ore_rate" data-sfx-name="稀有矿概率" aria-label="播放音效：稀有矿概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>红晶、蓝晶和世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1383,14 +1399,14 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>宇航落雷</b><div class="muted">已有</div></td>
+              <td><b>宇航落雷</b><button type="button" class="sfx-btn" data-sfx="sfx/p_astro_helmet_lightning.mp3" data-sfx-id="p_astro_helmet_lightning" data-sfx-name="宇航落雷" aria-label="播放音效：宇航落雷" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 170% 的伤害。</td>
               <td>1 级起</td>
               <td>28</td>
               <td><img class="gif" src="gif/astro_helmet__lightning.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>微型黑洞</b><div class="muted">已有</div></td>
+              <td><b>微型黑洞</b><button type="button" class="sfx-btn" data-sfx="sfx/p_astro_helmet_blackhole.mp3" data-sfx-id="p_astro_helmet_blackhole" data-sfx-name="微型黑洞" aria-label="播放音效：微型黑洞" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加减速：2 回合，出手变慢。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>28</td>
@@ -1429,7 +1445,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>技能消耗减半</td><td>挖矿被动</td><td>所有伙伴所有技能能量消耗减半。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>技能消耗减半<button type="button" class="sfx-btn" data-sfx="sfx/m_skill_cost_half.mp3" data-sfx-id="m_skill_cost_half" data-sfx-name="技能消耗减半" aria-label="播放音效：技能消耗减半" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>所有伙伴所有技能能量消耗减半。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1439,14 +1455,14 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>呼噜疗</b><div class="muted">已有</div></td>
+              <td><b>呼噜疗</b><button type="button" class="sfx-btn" data-sfx="sfx/p_sleepy_cat_cat_purr_heal.mp3" data-sfx-id="p_sleepy_cat_cat_purr_heal" data-sfx-name="呼噜疗" aria-label="播放音效：呼噜疗" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>回复自身最大血量的 28%。</td>
               <td>1 级起</td>
               <td>28</td>
               <td><img class="gif" src="gif/sleepy_cat__heal_color.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>大哈欠</b><div class="muted">已有</div></td>
+              <td><b>大哈欠</b><button type="button" class="sfx-btn" data-sfx="sfx/p_sleepy_cat_cat_big_yawn.mp3" data-sfx-id="p_sleepy_cat_cat_big_yawn" data-sfx-name="大哈欠" aria-label="播放音效：大哈欠" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>28</td>
@@ -1485,7 +1501,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>洗刷刷磁吸</td><td>挖矿主动</td><td>立刻自动拾取周围 5 格内掉落的矿。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>兑换鼹鼠币</td><td>挖矿被动</td><td>矿兑换鼹鼠币提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>洗刷刷磁吸<button type="button" class="sfx-btn" data-sfx="sfx/m_raccoon_magnet.mp3" data-sfx-id="m_raccoon_magnet" data-sfx-name="洗刷刷磁吸" aria-label="播放音效：洗刷刷磁吸" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>立刻自动拾取周围 5 格内掉落的矿。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>兑换鼹鼠币<button type="button" class="sfx-btn" data-sfx="sfx/m_coin_exchange.mp3" data-sfx-id="m_coin_exchange" data-sfx-name="兑换鼹鼠币" aria-label="播放音效：兑换鼹鼠币" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>矿兑换鼹鼠币提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1495,21 +1511,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>浣熊连拍</b><div class="muted">已有</div></td>
+              <td><b>浣熊连拍</b><button type="button" class="sfx-btn" data-sfx="sfx/p_fluffy_raccoon_drum_roll.mp3" data-sfx-id="p_fluffy_raccoon_drum_roll" data-sfx-name="浣熊连拍" aria-label="播放音效：浣熊连拍" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续攻击 3 次，每次造成攻击力 60% 的伤害，合计攻击力 180%。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/fluffy_raccoon__drum_roll.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>卖萌迷惑</b><div class="muted">已有</div></td>
+              <td><b>卖萌迷惑</b><button type="button" class="sfx-btn" data-sfx="sfx/p_fluffy_raccoon_raccoon_cute_charm.mp3" data-sfx-id="p_fluffy_raccoon_raccoon_cute_charm" data-sfx-name="卖萌迷惑" aria-label="播放音效：卖萌迷惑" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并施加魅惑：1 回合不能出手。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/fluffy_raccoon__charm.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>浣熊三连</b><div class="muted">已有</div></td>
+              <td><b>浣熊三连</b><button type="button" class="sfx-btn" data-sfx="sfx/p_fluffy_raccoon_raccoon_triple_claw.mp3" data-sfx-id="p_fluffy_raccoon_raccoon_triple_claw" data-sfx-name="浣熊三连" aria-label="播放音效：浣熊三连" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续抓击 3 次，每次造成攻击力 55% 的伤害，合计攻击力 165%。并施加流血：3 回合，每回合掉 5 点血。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1548,7 +1564,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>笑话探矿</td><td>挖矿主动</td><td>揭示脚下及周围 3×3 范围内的矿脉与宝箱（不挖开）。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>开箱加币</td><td>挖矿被动</td><td>每次开宝箱额外获得 5 / 8 / 12 枚鼹鼠币（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>笑话探矿<button type="button" class="sfx-btn" data-sfx="sfx/m_crow_reveal.mp3" data-sfx-id="m_crow_reveal" data-sfx-name="笑话探矿" aria-label="播放音效：笑话探矿" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>揭示脚下及周围 3×3 范围内的矿脉与宝箱（不挖开）。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>开箱加币<button type="button" class="sfx-btn" data-sfx="sfx/m_chest_coin.mp3" data-sfx-id="m_chest_coin" data-sfx-name="开箱加币" aria-label="播放音效：开箱加币" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>每次开宝箱额外获得 5 / 8 / 12 枚鼹鼠币（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1558,21 +1574,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>旋风</b><div class="muted">已有</div></td>
+              <td><b>旋风</b><button type="button" class="sfx-btn" data-sfx="sfx/p_funny_crow_crow_whirlwind.mp3" data-sfx-id="p_funny_crow_crow_whirlwind" data-sfx-name="旋风" aria-label="播放音效：旋风" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续攻击 3 次，每次造成攻击力 60% 的伤害，合计攻击力 180%。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/funny_crow__whirlwind.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>超级笑话</b><div class="muted">已有</div></td>
+              <td><b>超级笑话</b><button type="button" class="sfx-btn" data-sfx="sfx/p_funny_crow_super_joke.mp3" data-sfx-id="p_funny_crow_super_joke" data-sfx-name="超级笑话" aria-label="播放音效：超级笑话" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>乌鸦讲出一个超级笑话，造成攻击力 140% 的伤害。并施加魅惑：1 回合不能出手。同时施加混乱：2 回合，有概率打空。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>咚咚鼓</b><div class="muted">已有</div></td>
+              <td><b>咚咚鼓</b><button type="button" class="sfx-btn" data-sfx="sfx/p_funny_crow_dong_drum.mp3" data-sfx-id="p_funny_crow_dong_drum" data-sfx-name="咚咚鼓" aria-label="播放音效：咚咚鼓" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并施加眩晕：1 回合不能出手。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1611,7 +1627,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>泡泡爆破</td><td>挖矿主动</td><td>在落点炸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>泡泡爆破<button type="button" class="sfx-btn" data-sfx="sfx/m_bubble_blast.mp3" data-sfx-id="m_bubble_blast" data-sfx-name="泡泡爆破" aria-label="播放音效：泡泡爆破" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>在落点炸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>宝箱概率<button type="button" class="sfx-btn" data-sfx="sfx/m_chest_rate.mp3" data-sfx-id="m_chest_rate" data-sfx-name="宝箱概率" aria-label="播放音效：宝箱概率" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1621,21 +1637,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>水花砸</b><div class="muted">已有</div></td>
+              <td><b>水花砸</b><button type="button" class="sfx-btn" data-sfx="sfx/p_bubble_imp_imp_water_smash.mp3" data-sfx-id="p_bubble_imp_imp_water_smash" data-sfx-name="水花砸" aria-label="播放音效：水花砸" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 180% 的伤害。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/bubble_imp__water_bucket.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>泡泡盾</b><div class="muted">已有</div></td>
+              <td><b>泡泡盾</b><button type="button" class="sfx-btn" data-sfx="sfx/p_bubble_imp_imp_bubble_shield.mp3" data-sfx-id="p_bubble_imp_imp_bubble_shield" data-sfx-name="泡泡盾" aria-label="播放音效：泡泡盾" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>获得护盾 26 点，挡完为止。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/bubble_imp__bubble.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>泡泡团圆</b><div class="muted">已有</div></td>
+              <td><b>泡泡团圆</b><button type="button" class="sfx-btn" data-sfx="sfx/p_bubble_imp_group_hug.mp3" data-sfx-id="p_bubble_imp_group_hug" data-sfx-name="泡泡团圆" aria-label="播放音效：泡泡团圆" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>回复自身最大血量的 25%。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1674,7 +1690,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>嘘嘘穿土</td><td>挖矿主动</td><td>朝选定方向穿透挖开 4 格土块。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>撤退损耗减少</td><td>挖矿被动</td><td>撤退时矿换币损耗减少 25% / 35% / 45%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>嘘嘘穿土<button type="button" class="sfx-btn" data-sfx="sfx/m_boo_phase.mp3" data-sfx-id="m_boo_phase" data-sfx-name="嘘嘘穿土" aria-label="播放音效：嘘嘘穿土" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>朝选定方向穿透挖开 4 格土块。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>撤退损耗减少<button type="button" class="sfx-btn" data-sfx="sfx/m_retreat_loss_reduce.mp3" data-sfx-id="m_retreat_loss_reduce" data-sfx-name="撤退损耗减少" aria-label="播放音效：撤退损耗减少" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>撤退时矿换币损耗减少 25% / 35% / 45%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1684,21 +1700,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>嘘嘘烟</b><div class="muted">已有</div></td>
+              <td><b>嘘嘘烟</b><button type="button" class="sfx-btn" data-sfx="sfx/p_boo_smelly_cloud.mp3" data-sfx-id="p_boo_smelly_cloud" data-sfx-name="嘘嘘烟" aria-label="播放音效：嘘嘘烟" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 180% 的伤害。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/boo__smelly_cloud.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>幽灵闪</b><div class="muted">已有</div></td>
+              <td><b>幽灵闪</b><button type="button" class="sfx-btn" data-sfx="sfx/p_boo_teleport.mp3" data-sfx-id="p_boo_teleport" data-sfx-name="幽灵闪" aria-label="播放音效：幽灵闪" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并获得隐身：1 回合，下一次受击有概率落空。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/boo__teleport.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>惊吓贴贴</b><div class="muted">已有</div></td>
+              <td><b>惊吓贴贴</b><button type="button" class="sfx-btn" data-sfx="sfx/p_boo_boo_scare_charm.mp3" data-sfx-id="p_boo_boo_scare_charm" data-sfx-name="惊吓贴贴" aria-label="播放音效：惊吓贴贴" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加魅惑：1 回合不能出手。同时施加虚弱：2 回合，攻击力 -2。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1737,7 +1753,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>水花冲刷</td><td>挖矿主动</td><td>冲刷一条横排 5 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>手雷</td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>水花冲刷<button type="button" class="sfx-btn" data-sfx="sfx/m_duck_splash.mp3" data-sfx-id="m_duck_splash" data-sfx-name="水花冲刷" aria-label="播放音效：水花冲刷" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>冲刷一条横排 5 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>手雷<button type="button" class="sfx-btn" data-sfx="sfx/m_grenade.mp3" data-sfx-id="m_grenade" data-sfx-name="手雷" aria-label="播放音效：手雷" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1747,21 +1763,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>鸭旋风</b><div class="muted">已有</div></td>
+              <td><b>鸭旋风</b><button type="button" class="sfx-btn" data-sfx="sfx/p_duck_duck_whirlwind.mp3" data-sfx-id="p_duck_duck_whirlwind" data-sfx-name="鸭旋风" aria-label="播放音效：鸭旋风" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>连续攻击 3 次，每次造成攻击力 60% 的伤害，合计攻击力 180%。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><img class="gif" src="gif/duck__whirlwind.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>水花拍击</b><div class="muted">已有</div></td>
+              <td><b>水花拍击</b><button type="button" class="sfx-btn" data-sfx="sfx/p_duck_duck_splash_slap.mp3" data-sfx-id="p_duck_duck_splash_slap" data-sfx-name="水花拍击" aria-label="播放音效：水花拍击" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并施加减速：2 回合，出手变慢。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/duck__water_bucket.gif" alt="技能动效"></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>理毛疗伤</b><div class="muted">已有</div></td>
+              <td><b>理毛疗伤</b><button type="button" class="sfx-btn" data-sfx="sfx/p_duck_duck_preen_heal.mp3" data-sfx-id="p_duck_duck_preen_heal" data-sfx-name="理毛疗伤" aria-label="播放音效：理毛疗伤" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>回复自身最大血量的 30%。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1800,7 +1816,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>弹弓开路</td><td>挖矿主动</td><td>朝选定方向弹开 3 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>弹弓开路<button type="button" class="sfx-btn" data-sfx="sfx/m_monkey_sling.mp3" data-sfx-id="m_monkey_sling" data-sfx-name="弹弓开路" aria-label="播放音效：弹弓开路" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>朝选定方向弹开 3 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>自动拾取范围<button type="button" class="sfx-btn" data-sfx="sfx/m_auto_pickup_range.mp3" data-sfx-id="m_auto_pickup_range" data-sfx-name="自动拾取范围" aria-label="播放音效：自动拾取范围" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1810,21 +1826,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>弹弓香蕉</b><div class="muted">已有</div></td>
+              <td><b>弹弓香蕉</b><button type="button" class="sfx-btn" data-sfx="sfx/p_naughty_monkey_banana_shot.mp3" data-sfx-id="p_naughty_monkey_banana_shot" data-sfx-name="弹弓香蕉" aria-label="播放音效：弹弓香蕉" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 180% 的伤害。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>香蕉皮</b><div class="muted">已有</div></td>
+              <td><b>香蕉皮</b><button type="button" class="sfx-btn" data-sfx="sfx/p_naughty_monkey_banana_peel.mp3" data-sfx-id="p_naughty_monkey_banana_peel" data-sfx-name="香蕉皮" aria-label="播放音效：香蕉皮" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并施加减速：2 回合，出手变慢。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>乱射恶作剧</b><div class="muted">已有</div></td>
+              <td><b>乱射恶作剧</b><button type="button" class="sfx-btn" data-sfx="sfx/p_naughty_monkey_prank_volley.mp3" data-sfx-id="p_naughty_monkey_prank_volley" data-sfx-name="乱射恶作剧" aria-label="播放音效：乱射恶作剧" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加混乱：2 回合，出手可能打乱。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1863,7 +1879,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>酒坛砸地</td><td>挖矿主动</td><td>在落点砸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>战后回血</td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>酒坛砸地<button type="button" class="sfx-btn" data-sfx="sfx/m_wine_jar_smash.mp3" data-sfx-id="m_wine_jar_smash" data-sfx-name="酒坛砸地" aria-label="播放音效：酒坛砸地" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿主动</td><td>在落点砸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>战后回血<button type="button" class="sfx-btn" data-sfx="sfx/m_heal_after_battle.mp3" data-sfx-id="m_heal_after_battle" data-sfx-name="战后回血" aria-label="播放音效：战后回血" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button></td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1873,21 +1889,21 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>空瓶砸</b><div class="muted">已有</div></td>
+              <td><b>空瓶砸</b><button type="button" class="sfx-btn" data-sfx="sfx/p_old_wine_cat_bottle_smash.mp3" data-sfx-id="p_old_wine_cat_bottle_smash" data-sfx-name="空瓶砸" aria-label="播放音效：空瓶砸" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 180% 的伤害。</td>
               <td>1 级起</td>
               <td>36</td>
               <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 2</td>
-              <td><b>酒气熏</b><div class="muted">已有</div></td>
+              <td><b>酒气熏</b><button type="button" class="sfx-btn" data-sfx="sfx/p_old_wine_cat_wine_breath.mp3" data-sfx-id="p_old_wine_cat_wine_breath" data-sfx-name="酒气熏" aria-label="播放音效：酒气熏" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 160% 的伤害。并施加虚弱：2 回合，攻击力 -2。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 3</td>
-              <td><b>醉猫扑</b><div class="muted">已有</div></td>
+              <td><b>醉猫扑</b><button type="button" class="sfx-btn" data-sfx="sfx/p_old_wine_cat_drunk_pounce.mp3" data-sfx-id="p_old_wine_cat_drunk_pounce" data-sfx-name="醉猫扑" aria-label="播放音效：醉猫扑" aria-pressed="false" title="播放音效"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="sfx-play" d="M5.2 3.4c-.3 2.6-.2 10.4.1 13.1 2.9-1.6 7.6-4.6 10.3-6.6C12.9 8.1 8.1 5 5.2 3.4z"/><rect class="sfx-stop" x="4.6" y="4.4" width="10.8" height="11.2" rx="1.6"/></svg></button><div class="muted">已有</div></td>
               <td>造成攻击力 140% 的伤害。并施加眩晕：1 回合不能出手。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
@@ -1904,6 +1920,26 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   function setH(){ if(top) document.documentElement.style.setProperty('--topH', top.offsetHeight+'px'); }
   setH(); window.addEventListener('resize', setH);
   window.addEventListener('load', function(){ setH(); if(location.hash){ var el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); } });
+})();
+</script>
+<script id="sfx-script">
+(function(){
+  var audio=null, current=null;
+  function reset(b){ if(!b) return; b.classList.remove('playing'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','播放音效：'+b.getAttribute('data-sfx-name')); b.title='播放音效'; }
+  function stop(){ if(audio){ try{ audio.pause(); audio.currentTime=0; }catch(e){} } reset(current); current=null; }
+  document.addEventListener('click', function(ev){
+    var b=ev.target.closest ? ev.target.closest('.sfx-btn') : null;
+    if(!b) return;
+    ev.preventDefault();
+    if(b===current){ stop(); return; }
+    stop();
+    if(!audio){ audio=new Audio(); audio.preload='none'; audio.addEventListener('ended', function(){ reset(current); current=null; }); }
+    audio.src=b.getAttribute('data-sfx');
+    current=b; b.classList.add('playing'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','停止音效：'+b.getAttribute('data-sfx-name')); b.title='停止';
+    var p=audio.play();
+    if(p&&p.catch) p.catch(function(){ if(current===b){ reset(b); current=null; } });
+  });
+  window.__sfxState=function(){ return {src: audio? audio.getAttribute('src'):null, paused: audio? audio.paused:true, t: audio? audio.currentTime:0, dur: audio? audio.duration:0, playing: document.querySelectorAll('.sfx-btn.playing').length}; };
 })();
 </script>
 </body></html>
