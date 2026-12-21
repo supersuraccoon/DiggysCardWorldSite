@@ -39,6 +39,7 @@ h3{margin:8px 0;font-size:16px}
 .tag{font-size:11px;font-weight:400;color:#7a4a12;background:#f8e7c9;border-radius:6px;padding:1px 6px}
 .tblwrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+.grid2 section:nth-child(2) td:nth-child(2),.grid2 section:nth-child(2) th:nth-child(2){white-space:nowrap}
 th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top}
 th{background:#f3eee4;white-space:nowrap}
 tr.evo{background:#fff6e0}
@@ -50,7 +51,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <h1>DiggyMiner 伙伴总览</h1>
   <p class="lead">隐藏页 · 一个地方看完所有伙伴形象、属性、成长、战斗/挖矿技能与投放世界。官网无入口。</p>
   <div class="note">技能解锁与 5 级进化 +30% 成长为<strong>设计稿</strong>，尚未接入游戏。充能单价：普通 16 / 稀有 22 / 史诗 28 / 传奇·队长 36。数据来源：DiggyMiner main + 伙伴技能数值设计。</div>
-  <nav class="nav"><a href="#mole">黄鼹鼠</a><a href="#hedgehog">刺猬</a><a href="#frog">青蛙</a><a href="#ginkgo_bookmark">银杏叶</a><a href="#maple_squirrel">小松鼠</a><a href="#camel_pup">枯草骆驼</a><a href="#slide_penguin">小企鹅</a><a href="#jellyfish_bell">水母</a><a href="#lamp_beetle">矿灯甲虫</a><a href="#lava_slime">火山史莱姆</a><a href="#slipper_croc">鳄鱼</a><a href="#sand_armadillo">小犰狳</a><a href="#cactus_cup">仙人掌</a><a href="#snowball_pup">雪狗</a><a href="#snow_glove">冰手套</a><a href="#starfish_clip">小海星</a><a href="#bat">蝙蝠</a><a href="#basalt_hammer">熔岩巨锤</a><a href="#chili_bomb">爆辣炸弹龙</a><a href="#saturn_turtle">土星龟</a><a href="#green_dragon">小绿龙</a><a href="#white_belly_whale">白肚皮鲨鱼</a><a href="#crystal_mole">晶洞鼹鼠</a><a href="#comet_wolf">彗星狼</a><a href="#astro_helmet">宇航人</a><a href="#sleepy_cat">睡觉猫</a><a href="#fluffy_raccoon">小浣熊</a><a href="#funny_crow">搞笑乌鸦</a><a href="#bubble_imp">泡泡小鬼</a><a href="#boo">嘘嘘鬼</a><a href="#duck">黄鸭子</a></nav>
+  <nav class="nav"><a href="#mole">黄鼹鼠</a><a href="#hedgehog">刺猬</a><a href="#frog">青蛙</a><a href="#ginkgo_bookmark">银杏叶</a><a href="#maple_squirrel">小松鼠</a><a href="#camel_pup">枯草骆驼</a><a href="#slide_penguin">小企鹅</a><a href="#jellyfish_bell">水母</a><a href="#lamp_beetle">矿灯甲虫</a><a href="#lava_slime">火山史莱姆</a><a href="#slipper_croc">鳄鱼</a><a href="#sand_armadillo">小犰狳</a><a href="#cactus_cup">仙人掌</a><a href="#snowball_pup">雪狗</a><a href="#snow_glove">冰手套</a><a href="#starfish_clip">小海星</a><a href="#bat">蝙蝠</a><a href="#basalt_hammer">熔岩巨锤</a><a href="#chili_bomb">爆辣炸弹龙</a><a href="#saturn_turtle">土星龟</a><a href="#green_dragon">小绿龙</a><a href="#white_belly_whale">白肚皮鲨鱼</a><a href="#crystal_mole">晶洞鼹鼠</a><a href="#comet_wolf">彗星狼</a><a href="#astro_helmet">宇航人</a><a href="#sleepy_cat">睡觉猫</a><a href="#fluffy_raccoon">小浣熊</a><a href="#funny_crow">搞笑乌鸦</a><a href="#bubble_imp">泡泡小鬼</a><a href="#boo">嘘嘘鬼</a><a href="#duck">黄鸭子</a><a href="#naughty_monkey">顽皮猴</a><a href="#old_wine_cat">老酒猫</a></nav>
 </header>
 <main>
 
@@ -84,7 +85,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子耐久</td><td>miningPassive</td><td>提高本局镐子耐久上限 20 点。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子耐久</td><td>挖矿被动</td><td>提高本局镐子耐久上限 20 点。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -147,7 +148,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>miningPassive</td><td>本局炸弹爆炸半径 +1。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -196,7 +197,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>埋雷矿</td><td>miningPassive</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>埋雷矿</td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -245,7 +246,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>世界矿概率</td><td>miningPassive</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>世界矿概率</td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -294,7 +295,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>宝箱概率</td><td>miningPassive</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -343,7 +344,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>加耐久</td><td>miningPassive</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>加耐久</td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -392,7 +393,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>下压减慢</td><td>miningPassive</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>下压减慢</td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -441,7 +442,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>自动拾取范围</td><td>miningPassive</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -490,7 +491,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>挖矿充能</td><td>miningPassive</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>挖矿充能</td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -539,7 +540,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子增强</td><td>miningPassive</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子增强</td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -588,7 +589,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>埋雷矿</td><td>miningPassive</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>埋雷矿</td><td>挖矿被动</td><td>普通矿有 50% 概率变成连环爆矿脉。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -644,7 +645,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>加耐久</td><td>miningPassive</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>加耐久</td><td>挖矿被动</td><td>本局镐子耐久提高 10 / 20 / 30（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -700,7 +701,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>miningPassive</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -756,7 +757,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>下压减慢</td><td>miningPassive</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>下压减慢</td><td>挖矿被动</td><td>强制下压速度减慢 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -812,7 +813,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>钻头耐久</td><td>miningPassive</td><td>本局钻头多钻 2 格。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>钻头耐久</td><td>挖矿被动</td><td>本局钻头多钻 2 格。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -868,7 +869,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>自动拾取范围</td><td>miningPassive</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -924,7 +925,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>宝箱概率</td><td>miningPassive</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -980,7 +981,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>镐子增强</td><td>miningPassive</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>镐子增强</td><td>挖矿被动</td><td>硬土少凿 1 / 1 / 2 下（1 / 4 / 7 级），至少保底 1 下。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1036,7 +1037,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>炸弹范围</td><td>miningPassive</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>炸弹范围</td><td>挖矿被动</td><td>本局炸弹爆炸半径 +1。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1092,7 +1093,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>世界矿概率</td><td>miningPassive</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>世界矿概率</td><td>挖矿被动</td><td>世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1148,7 +1149,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>手雷</td><td>miningPassive</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>手雷</td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1204,7 +1205,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>战后回血</td><td>miningPassive</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>战后回血</td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1260,7 +1261,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>挖矿充能</td><td>miningPassive</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>挖矿充能</td><td>挖矿被动</td><td>挖矿获得的技能能量提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1316,7 +1317,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>伙伴经验</td><td>miningPassive</td><td>伙伴经验获得提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>伙伴经验</td><td>挖矿被动</td><td>伙伴经验获得提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1372,7 +1373,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>稀有矿概率</td><td>miningPassive</td><td>红晶、蓝晶和世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>稀有矿概率</td><td>挖矿被动</td><td>红晶、蓝晶和世界专属矿出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1428,7 +1429,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>技能消耗减半</td><td>miningPassive</td><td>所有伙伴所有技能能量消耗减半。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>技能消耗减半</td><td>挖矿被动</td><td>所有伙伴所有技能能量消耗减半。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1484,7 +1485,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>洗刷刷磁吸</td><td>miningActive</td><td>立刻自动拾取周围 5 格内掉落的矿。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>兑换鼹鼠币</td><td>miningPassive</td><td>矿兑换鼹鼠币提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>洗刷刷磁吸</td><td>挖矿主动</td><td>立刻自动拾取周围 5 格内掉落的矿。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>兑换鼹鼠币</td><td>挖矿被动</td><td>矿兑换鼹鼠币提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1547,7 +1548,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>笑话探矿</td><td>miningActive</td><td>揭示脚下及周围 3×3 范围内的矿脉与宝箱（不挖开）。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>开箱加币</td><td>miningPassive</td><td>每次开宝箱额外获得 5 / 8 / 12 枚鼹鼠币（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>笑话探矿</td><td>挖矿主动</td><td>揭示脚下及周围 3×3 范围内的矿脉与宝箱（不挖开）。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>开箱加币</td><td>挖矿被动</td><td>每次开宝箱额外获得 5 / 8 / 12 枚鼹鼠币（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1610,7 +1611,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>泡泡爆破</td><td>miningActive</td><td>在落点炸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>宝箱概率</td><td>miningPassive</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>泡泡爆破</td><td>挖矿主动</td><td>在落点炸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>宝箱概率</td><td>挖矿被动</td><td>宝箱出现概率提高 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1673,7 +1674,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>嘘嘘穿土</td><td>miningActive</td><td>朝选定方向穿透挖开 4 格土块。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>撤退损耗减少</td><td>miningPassive</td><td>撤退时矿换币损耗减少 25% / 35% / 45%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+        <tbody><tr><td>嘘嘘穿土</td><td>挖矿主动</td><td>朝选定方向穿透挖开 4 格土块。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>撤退损耗减少</td><td>挖矿被动</td><td>撤退时矿换币损耗减少 25% / 35% / 45%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1736,7 +1737,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
       <div class="tblwrap"><table>
         <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
-        <tbody><tr><td>水花冲刷</td><td>miningActive</td><td>冲刷一条横排 5 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>手雷</td><td>miningPassive</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
+        <tbody><tr><td>水花冲刷</td><td>挖矿主动</td><td>冲刷一条横排 5 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>手雷</td><td>挖矿被动</td><td>手雷箱多抛出 1 枚手雷。</td><td>2 级</td></tr></tbody>
       </table></div>
     </section>
   </div>
@@ -1765,6 +1766,132 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
               <td><img class="gif" src="gif/duck__heal_color.gif" alt="技能动效"></td>
+            </tr></tbody>
+    </table></div>
+  </section>
+</article>
+<article class="partner" id="naughty_monkey" data-rarity="legend" data-world="地下城">
+  <header class="phd">
+    <h2>顽皮猴 <span class="id">naughty_monkey</span></h2>
+    <div class="badges">
+      <span class="badge t-grass"><img class="ti" src="icons/type_grass.png" alt=""> 草木</span>
+      <span class="badge rarity r-legend">传奇</span>
+      <span class="badge">地下城</span>
+      <span class="badge">进化 5 级 · 最高 10 级</span>
+      <span class="badge">充能单价 36</span>
+    </div>
+  </header>
+  <div class="gallery">
+    <div class="pic"><img src="img/naughty_monkey_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
+    <div class="pic"><img src="img/naughty_monkey_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
+    <div class="pic"><img src="img/naughty_monkey_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/naughty_monkey_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
+  </div>
+  <div class="grid2">
+    <section>
+      <h3>基础与成长 <span class="tag">设计稿：5 级进化时血/攻 +30%，尚未进游戏</span></h3>
+      <p class="muted">1 级基础 血 104 / 攻 15；每级 血 +6、攻 +1（游戏现状）。</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>等级</th><th>血</th><th>攻</th><th>备注</th></tr></thead>
+        <tbody><tr class=""><td>1</td><td>104</td><td>15</td><td></td></tr><tr class=""><td>2</td><td>110</td><td>16</td><td></td></tr><tr class=""><td>3</td><td>116</td><td>17</td><td></td></tr><tr class=""><td>4</td><td>122</td><td>18</td><td></td></tr><tr class="evo"><td>5</td><td>166</td><td>25</td><td>进化 +30%</td></tr><tr class=""><td>6</td><td>172</td><td>26</td><td></td></tr><tr class=""><td>7</td><td>178</td><td>27</td><td></td></tr><tr class=""><td>8</td><td>184</td><td>28</td><td></td></tr><tr class=""><td>9</td><td>190</td><td>29</td><td></td></tr><tr class=""><td>10</td><td>196</td><td>30</td><td></td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
+        <tbody><tr><td>弹弓开路</td><td>挖矿主动</td><td>朝选定方向弹开 3 格软土。每局 3 次，消耗能量 4。</td><td>2 级</td></tr><tr><td>自动拾取范围</td><td>挖矿被动</td><td>自动拾取范围扩大 10% / 15% / 20%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+  <section>
+    <h3>战斗技能 <span class="tag">解锁按进化设计展示，尚未接入游戏</span></h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
+      <tbody><tr>
+              <td>技能 1</td>
+              <td><b>弹弓香蕉</b><div class="muted">已有</div></td>
+              <td>造成攻击力 180% 的伤害。</td>
+              <td>1 级起</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
+            </tr><tr>
+              <td>技能 2</td>
+              <td><b>香蕉皮</b><div class="muted">已有</div></td>
+              <td>造成攻击力 160% 的伤害。并施加减速：2 回合，出手变慢。</td>
+              <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
+            </tr><tr>
+              <td>技能 3</td>
+              <td><b>乱射恶作剧</b><div class="muted">已有</div></td>
+              <td>造成攻击力 140% 的伤害。并施加混乱：2 回合，出手可能打乱。</td>
+              <td>8 级解锁（设计稿，尚未接入游戏）</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
+            </tr></tbody>
+    </table></div>
+  </section>
+</article>
+<article class="partner" id="old_wine_cat" data-rarity="legend" data-world="地下城">
+  <header class="phd">
+    <h2>老酒猫 <span class="id">old_wine_cat</span></h2>
+    <div class="badges">
+      <span class="badge t-fire"><img class="ti" src="icons/type_fire.png" alt=""> 烈焰</span>
+      <span class="badge rarity r-legend">传奇</span>
+      <span class="badge">地下城</span>
+      <span class="badge">进化 5 级 · 最高 10 级</span>
+      <span class="badge">充能单价 36</span>
+    </div>
+  </header>
+  <div class="gallery">
+    <div class="pic"><img src="img/old_wine_cat_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
+    <div class="pic"><img src="img/old_wine_cat_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
+    <div class="pic"><img src="img/old_wine_cat_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/old_wine_cat_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
+  </div>
+  <div class="grid2">
+    <section>
+      <h3>基础与成长 <span class="tag">设计稿：5 级进化时血/攻 +30%，尚未进游戏</span></h3>
+      <p class="muted">1 级基础 血 104 / 攻 15；每级 血 +6、攻 +1（游戏现状）。</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>等级</th><th>血</th><th>攻</th><th>备注</th></tr></thead>
+        <tbody><tr class=""><td>1</td><td>104</td><td>15</td><td></td></tr><tr class=""><td>2</td><td>110</td><td>16</td><td></td></tr><tr class=""><td>3</td><td>116</td><td>17</td><td></td></tr><tr class=""><td>4</td><td>122</td><td>18</td><td></td></tr><tr class="evo"><td>5</td><td>166</td><td>25</td><td>进化 +30%</td></tr><tr class=""><td>6</td><td>172</td><td>26</td><td></td></tr><tr class=""><td>7</td><td>178</td><td>27</td><td></td></tr><tr class=""><td>8</td><td>184</td><td>28</td><td></td></tr><tr class=""><td>9</td><td>190</td><td>29</td><td></td></tr><tr class=""><td>10</td><td>196</td><td>30</td><td></td></tr></tbody>
+      </table></div>
+    </section>
+    <section>
+      <h3>挖矿技能 <span class="tag">按游戏现状</span></h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>名称</th><th>类型</th><th>效果</th><th>解锁</th></tr></thead>
+        <tbody><tr><td>酒坛砸地</td><td>挖矿主动</td><td>在落点砸开 3×3 软土（不伤伙伴）。每局 3 次，消耗能量 5。</td><td>2 级</td></tr><tr><td>战后回血</td><td>挖矿被动</td><td>战斗结束后所有伙伴回复最大生命的 20% / 30% / 40%（1 / 4 / 7 级）。</td><td>1 级</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+  <section>
+    <h3>战斗技能 <span class="tag">解锁按进化设计展示，尚未接入游戏</span></h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
+      <tbody><tr>
+              <td>技能 1</td>
+              <td><b>空瓶砸</b><div class="muted">已有</div></td>
+              <td>造成攻击力 180% 的伤害。</td>
+              <td>1 级起</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
+            </tr><tr>
+              <td>技能 2</td>
+              <td><b>酒气熏</b><div class="muted">已有</div></td>
+              <td>造成攻击力 160% 的伤害。并施加虚弱：2 回合，攻击力 -2。</td>
+              <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
+            </tr><tr>
+              <td>技能 3</td>
+              <td><b>醉猫扑</b><div class="muted">已有</div></td>
+              <td>造成攻击力 140% 的伤害。并施加眩晕：1 回合不能出手。</td>
+              <td>8 级解锁（设计稿，尚未接入游戏）</td>
+              <td>36</td>
+              <td><span class="muted">暂无</span></td>
             </tr></tbody>
     </table></div>
   </section>
