@@ -107,6 +107,41 @@ body>header.top{top:var(--t53-barh,58px)}
 .sfx-btn.playing .sfx-stop{display:block}
 @media (max-width:700px){.sfx-btn{width:36px;height:36px;min-width:36px}.sfx-btn svg{width:17px;height:17px}}
 </style>
+<style id="mobile-style">
+/* 手机适配：窄屏单列，卡片宽度跟随屏幕，不整体缩小（桌面不受影响） */
+#enemy .grid,#sub-enemy .grid{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr))}
+#partner .grid,#sub-partner .grid{grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr))}
+@media (max-width:640px){
+html,body{overflow-x:clip}
+#t53-viewbar{padding:8px 12px;gap:8px}
+#t53-viewbar .t53-view{flex:1 1 0;font-size:17px;padding:8px 12px;min-height:44px}
+body>header.top{position:static;padding:10px 12px 8px}
+.cats{gap:8px;margin:0 0 8px}
+.cat{flex:1 1 0;font-size:16px;padding:7px 12px;min-height:42px}
+.t54-rule{font-size:13px;padding:6px 8px;margin:0 0 8px}
+#enemy .lead,#sub-enemy .lead,#partner .lead,#sub-partner .lead{font-size:13.5px;margin:0 0 8px}
+#enemy .tabs,#sub-enemy .tabs,#sub-partner .tabs{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#enemy .tabs::-webkit-scrollbar,#sub-enemy .tabs::-webkit-scrollbar,#sub-partner .tabs::-webkit-scrollbar{display:none}
+#enemy .tab,#sub-enemy .tab,#sub-partner .tab{flex:none;white-space:nowrap;font-size:15px;padding:7px 14px;min-height:40px}
+#enemy .world,#sub-enemy .world,#partner .section,#sub-partner .section{padding:12px 10px 24px}
+#enemy .card,#sub-enemy .card,#partner .card,#sub-partner .card{padding:10px;min-width:0}
+#enemy .portrait,#sub-enemy .portrait,#partner .portrait,#sub-partner .portrait{width:72px;height:72px}
+#enemy .skill,#sub-enemy .skill{gap:10px;align-items:flex-start}
+#enemy .fx,#sub-enemy .fx{flex:none}
+#enemy .anim,#sub-enemy .anim,#enemy .missing,#sub-enemy .missing{width:92px;height:92px}
+#partner .skill,#sub-partner .skill{gap:10px}
+#partner .anim,#sub-partner .anim,#partner .missing,#sub-partner .missing{width:92px;height:92px}
+#enemy .skill .meta,#sub-enemy .skill .meta,#partner .skill>div,#sub-partner .skill>div{min-width:0;flex:1 1 auto}
+#enemy .desc,#sub-enemy .desc,#partner .desc,#sub-partner .desc{font-size:14.5px}
+.sfx-btn{width:40px;height:40px;min-width:40px;margin-left:6px}
+.sfx-btn svg{width:18px;height:18px}
+.t54-limit{white-space:normal}
+}
+@media (max-width:380px){
+#enemy .anim,#sub-enemy .anim,#enemy .missing,#sub-enemy .missing{width:80px;height:80px}
+#partner .anim,#sub-partner .anim,#partner .missing,#sub-partner .missing{width:80px;height:80px}
+}
+</style>
 </head><body>
 <div id="t53-viewbar"><button type="button" class="t53-view on" data-view="skills">技能数值</button><button type="button" class="t53-view" data-view="types">属性对照</button></div>
 <header class="top"><div class="cats"><button type="button" class="cat on" data-cat="enemy">敌人</button><button type="button" class="cat" data-cat="partner">伙伴</button></div>
