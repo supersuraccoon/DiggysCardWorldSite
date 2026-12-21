@@ -14,7 +14,7 @@ h1{margin:0 0 4px;font-size:22px}
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:90px;overflow:auto}
 .nav a{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);text-decoration:none}
 main{padding:16px;display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto}
-.partner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.partner{scroll-margin-top:calc(var(--topH, 260px) + 12px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .phd h2{margin:0 0 8px;font-size:20px}
 .phd .id{font-size:12px;color:var(--muted);font-weight:400}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
@@ -49,7 +49,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
 <header class="top">
   <h1>DiggyMiner 伙伴总览</h1>
   <p class="lead">隐藏页 · 一个地方看完所有伙伴形象、属性、成长、战斗/挖矿技能与投放世界。官网无入口。</p>
-  <div class="note">技能解锁与 5 级进化 +30% 成长为<strong>设计稿</strong>，尚未接入游戏。充能单价：普通 16 / 稀有 22 / 史诗 28 / 传奇·队长 36。数据来源：DiggyMiner main + notes/策划/伙伴技能数值设计_2026-12-20.json。</div>
+  <div class="note">技能解锁与 5 级进化 +30% 成长为<strong>设计稿</strong>，尚未接入游戏。充能单价：普通 16 / 稀有 22 / 史诗 28 / 传奇·队长 36。数据来源：DiggyMiner main + 伙伴技能数值设计。</div>
   <nav class="nav"><a href="#mole">黄鼹鼠</a><a href="#hedgehog">刺猬</a><a href="#frog">青蛙</a><a href="#ginkgo_bookmark">银杏叶</a><a href="#maple_squirrel">小松鼠</a><a href="#camel_pup">枯草骆驼</a><a href="#slide_penguin">小企鹅</a><a href="#jellyfish_bell">水母</a><a href="#lamp_beetle">矿灯甲虫</a><a href="#lava_slime">火山史莱姆</a><a href="#slipper_croc">鳄鱼</a><a href="#sand_armadillo">小犰狳</a><a href="#cactus_cup">仙人掌</a><a href="#snowball_pup">雪狗</a><a href="#snow_glove">冰手套</a><a href="#starfish_clip">小海星</a><a href="#bat">蝙蝠</a><a href="#basalt_hammer">熔岩巨锤</a><a href="#chili_bomb">爆辣炸弹龙</a><a href="#saturn_turtle">土星龟</a><a href="#green_dragon">小绿龙</a><a href="#white_belly_whale">白肚皮鲨鱼</a><a href="#crystal_mole">晶洞鼹鼠</a><a href="#comet_wolf">彗星狼</a><a href="#astro_helmet">宇航人</a><a href="#sleepy_cat">睡觉猫</a><a href="#fluffy_raccoon">小浣熊</a><a href="#funny_crow">搞笑乌鸦</a><a href="#bubble_imp">泡泡小鬼</a><a href="#boo">嘘嘘鬼</a><a href="#duck">黄鸭子</a></nav>
 </header>
 <main>
@@ -69,7 +69,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
     <div class="pic"><img src="img/mole_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/mole_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
     <div class="pic missing"><div class="ph">进化正面</div><div class="inote">黄鼹鼠进化正面尚未绘制</div></div>
-    <div class="pic"><img src="img/mole_evo_back.png" alt="进化战斗（45° 侧前方）"><div class="plab">进化战斗（45° 侧前方）</div><div class="inote">进化战斗格为 45° 侧前方（非正背影）；选用 mole_evolved_45.png</div></div>
+    <div class="pic"><img src="img/mole_evo_back.png" alt="进化战斗（45° 侧前方）"><div class="plab">进化战斗（45° 侧前方）</div><div class="inote">进化战斗格是 45° 侧前方，不是背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -112,7 +112,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
               <td>造成攻击力 200% 的伤害。并施加眩晕：1 回合不能出手。同时施加虚弱：2 回合，攻击力 -2。</td>
               <td>8 级解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
-              <td><span class="muted">暂无（anim=mole_earth_dragon）</span></td>
+              <td><span class="muted">暂无</span></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -131,8 +131,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/hedgehog_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/hedgehog_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/hedgehog_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/hedgehog_evolved_front.png</div></div>
-    <div class="pic"><img src="img/hedgehog_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_web/hedgehog_evolved_back.png</div></div>
+    <div class="pic"><img src="img/hedgehog_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/hedgehog_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -157,11 +157,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>刺球滚撞</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/hedgehog__p_hedgehog_hedgehog_spike_roll.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -180,8 +180,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/frog_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/frog_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/frog_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/frog_evolved_front.png</div></div>
-    <div class="pic"><img src="img/frog_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_web/frog_evolved_back.png</div></div>
+    <div class="pic"><img src="img/frog_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/frog_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -206,11 +206,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>鼓腮水弹</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/frog__p_frog_frog_cheek_water.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -229,8 +229,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/ginkgo_bookmark_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/ginkgo_bookmark_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/ginkgo_bookmark_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/ginkgo_bookmark_evolved_front.png</div></div>
-    <div class="pic"><img src="img/ginkgo_bookmark_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">back45_web 最终版 ginkgo_bookmark_evolved_back.png</div></div>
+    <div class="pic"><img src="img/ginkgo_bookmark_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/ginkgo_bookmark_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -255,11 +255,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>银杏旋叶</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/ginkgo_bookmark__p_ginkgo_bookmark_ginkgo_spin_leaf.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -278,8 +278,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/maple_squirrel_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/maple_squirrel_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/maple_squirrel_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/maple_squirrel_evolved_front.png</div></div>
-    <div class="pic"><img src="img/maple_squirrel_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_web/maple_squirrel_evolved_back.png</div></div>
+    <div class="pic"><img src="img/maple_squirrel_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/maple_squirrel_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -304,11 +304,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>松果连砸</b><div class="muted">已接入游戏</div></td>
+              <td>连续攻击 3 次，每次造成攻击力 40% 的伤害，合计攻击力 120%。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/maple_squirrel__p_maple_squirrel_squirrel_pinecone_smash.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -327,8 +327,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/camel_pup_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/camel_pup_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/camel_pup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/camel_pup_evolved_front.png</div></div>
-    <div class="pic"><img src="img/camel_pup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_web/camel_pup_evolved_back.png</div></div>
+    <div class="pic"><img src="img/camel_pup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/camel_pup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -353,11 +353,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>枯草冲撞</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/camel_pup__p_camel_pup_camel_hay_ram.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -376,8 +376,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/slide_penguin_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/slide_penguin_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/slide_penguin_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/slide_penguin_evolved_front.png</div></div>
-    <div class="pic"><img src="img/slide_penguin_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/slide_penguin_evolved_back.png</div></div>
+    <div class="pic"><img src="img/slide_penguin_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/slide_penguin_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -402,11 +402,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>冰面滑撞</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/slide_penguin__p_slide_penguin_penguin_ice_slide.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -425,8 +425,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/jellyfish_bell_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/jellyfish_bell_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/jellyfish_bell_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/jellyfish_bell_evolved_front.png</div></div>
-    <div class="pic"><img src="img/jellyfish_bell_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/jellyfish_bell_evolved_back.png</div></div>
+    <div class="pic"><img src="img/jellyfish_bell_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/jellyfish_bell_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -451,11 +451,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>水泡弹</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/jellyfish_bell__p_jellyfish_bell_jellyfish_bubble_shot.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -474,8 +474,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/lamp_beetle_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/lamp_beetle_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/lamp_beetle_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/lamp_beetle_evolved_front.png</div></div>
-    <div class="pic"><img src="img/lamp_beetle_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/lamp_beetle_evolved_back.png</div></div>
+    <div class="pic"><img src="img/lamp_beetle_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/lamp_beetle_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -500,11 +500,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>矿灯闪击</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/lamp_beetle__p_lamp_beetle_lamp_beetle_flash.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -523,8 +523,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/lava_slime_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/lava_slime_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/lava_slime_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/lava_slime_evolved_front.png</div></div>
-    <div class="pic"><img src="img/lava_slime_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/lava_slime_evolved_back.png</div></div>
+    <div class="pic"><img src="img/lava_slime_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/lava_slime_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -549,11 +549,11 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
       <thead><tr><th>槽位</th><th>名称</th><th>效果</th><th>解锁</th><th>充能/次</th><th>GIF</th></tr></thead>
       <tbody><tr>
               <td>技能 1</td>
-              <td><b>待补充</b><div class="muted">待补充</div></td>
-              <td>普通伙伴正在补这 1 个战斗技能</td>
-              <td>1 级起（设计：普通仅 1 个战斗技能）</td>
-              <td>—</td>
-              <td><span class="muted">待补充</span></td>
+              <td><b>熔岩弹</b><div class="muted">已接入游戏</div></td>
+              <td>造成攻击力 120% 的伤害。 每局 6 次。</td>
+              <td>1 级解锁；进化后技能不变</td>
+              <td>16</td>
+              <td><img class="gif" src="gif/lava_slime__p_lava_slime_lava_slime_shot.gif" alt="技能动效"></td>
             </tr></tbody>
     </table></div>
   </section>
@@ -572,8 +572,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/slipper_croc_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/slipper_croc_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/slipper_croc_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/slipper_croc_evolved_front.png</div></div>
-    <div class="pic"><img src="img/slipper_croc_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/slipper_croc_evolved_back.png</div></div>
+    <div class="pic"><img src="img/slipper_croc_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/slipper_croc_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -628,8 +628,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/sand_armadillo_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/sand_armadillo_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/sand_armadillo_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/sand_armadillo_evolved_front.png</div></div>
-    <div class="pic"><img src="img/sand_armadillo_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_web/sand_armadillo_evolved_back.png</div></div>
+    <div class="pic"><img src="img/sand_armadillo_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/sand_armadillo_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -684,8 +684,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/cactus_cup_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/cactus_cup_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/cactus_cup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/cactus_cup_evolved_front.png</div></div>
-    <div class="pic"><img src="img/cactus_cup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">back45_web 最终版 cactus_cup_evolved_back_v3.png</div></div>
+    <div class="pic"><img src="img/cactus_cup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/cactus_cup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -740,8 +740,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/snowball_pup_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/snowball_pup_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/snowball_pup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/snowball_pup_evolved_front.png</div></div>
-    <div class="pic"><img src="img/snowball_pup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">back45_web 最终版 snowball_pup_evolved_back.png</div></div>
+    <div class="pic"><img src="img/snowball_pup_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/snowball_pup_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -796,8 +796,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/snow_glove_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/snow_glove_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/snow_glove_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_web/snow_glove_evolved_front.png</div></div>
-    <div class="pic"><img src="img/snow_glove_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">back45_web 最终版 snow_glove_evolved_back_flip.png</div></div>
+    <div class="pic"><img src="img/snow_glove_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/snow_glove_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -852,8 +852,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/starfish_clip_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/starfish_clip_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/starfish_clip_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/starfish_clip_evolved_front.png</div></div>
-    <div class="pic"><img src="img/starfish_clip_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/starfish_clip_evolved_back.png</div></div>
+    <div class="pic"><img src="img/starfish_clip_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/starfish_clip_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -908,8 +908,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/bat_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/bat_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/bat_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/bat_evolved_front.png</div></div>
-    <div class="pic"><img src="img/bat_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/bat_evolved_back.png</div></div>
+    <div class="pic"><img src="img/bat_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/bat_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -964,8 +964,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/basalt_hammer_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/basalt_hammer_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/basalt_hammer_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/basalt_hammer_evolved_front.png</div></div>
-    <div class="pic"><img src="img/basalt_hammer_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/basalt_hammer_evolved_back.png</div></div>
+    <div class="pic"><img src="img/basalt_hammer_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/basalt_hammer_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1020,8 +1020,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/chili_bomb_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/chili_bomb_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/chili_bomb_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/chili_bomb_evolved_front.png</div></div>
-    <div class="pic"><img src="img/chili_bomb_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/chili_bomb_evolved_back.png</div></div>
+    <div class="pic"><img src="img/chili_bomb_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/chili_bomb_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1076,8 +1076,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/saturn_turtle_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic missing"><div class="ph">战斗背影</div><div class="inote">土星龟游戏里没有背影</div></div>
-    <div class="pic"><img src="img/saturn_turtle_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/saturn_turtle_evolved_front.png</div></div>
-    <div class="pic"><img src="img/saturn_turtle_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/saturn_turtle_evolved_back.png</div></div>
+    <div class="pic"><img src="img/saturn_turtle_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/saturn_turtle_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1132,8 +1132,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/green_dragon_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/green_dragon_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/green_dragon_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/green_dragon_evolved_front.png</div></div>
-    <div class="pic"><img src="img/green_dragon_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/green_dragon_evolved_back.png</div></div>
+    <div class="pic"><img src="img/green_dragon_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/green_dragon_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1188,8 +1188,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/white_belly_whale_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/white_belly_whale_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/white_belly_whale_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/white_belly_whale_evolved_front.png</div></div>
-    <div class="pic"><img src="img/white_belly_whale_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/white_belly_whale_evolved_back.png</div></div>
+    <div class="pic"><img src="img/white_belly_whale_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/white_belly_whale_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1244,8 +1244,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/crystal_mole_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/crystal_mole_back.png" alt="战斗背影"><div class="plab">战斗背影</div><div class="inote">晶洞鼹鼠游戏背影暂用正面</div></div>
-    <div class="pic"><img src="img/crystal_mole_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/crystal_mole_evolved_front.png</div></div>
-    <div class="pic"><img src="img/crystal_mole_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/crystal_mole_evolved_back.png</div></div>
+    <div class="pic"><img src="img/crystal_mole_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/crystal_mole_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1300,8 +1300,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/comet_wolf_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/comet_wolf_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/comet_wolf_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/comet_wolf_evolved_front.png</div></div>
-    <div class="pic"><img src="img/comet_wolf_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/comet_wolf_evolved_back.png</div></div>
+    <div class="pic"><img src="img/comet_wolf_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/comet_wolf_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1356,8 +1356,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/astro_helmet_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/astro_helmet_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/astro_helmet_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_manage/astro_helmet_evolved_front.png</div></div>
-    <div class="pic"><img src="img/astro_helmet_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_manage/astro_helmet_evolved_back.png</div></div>
+    <div class="pic"><img src="img/astro_helmet_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/astro_helmet_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1412,8 +1412,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/sleepy_cat_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/sleepy_cat_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/sleepy_cat_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/sleepy_cat_evolved_front.png</div></div>
-    <div class="pic"><img src="img/sleepy_cat_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/sleepy_cat_evolved_back.png</div></div>
+    <div class="pic"><img src="img/sleepy_cat_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/sleepy_cat_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1468,8 +1468,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/fluffy_raccoon_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/fluffy_raccoon_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/fluffy_raccoon_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">approved/fluffy_raccoon_evolved_front.png</div></div>
-    <div class="pic"><img src="img/fluffy_raccoon_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">approved/fluffy_raccoon_evolved_back.png</div></div>
+    <div class="pic"><img src="img/fluffy_raccoon_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/fluffy_raccoon_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1531,8 +1531,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/funny_crow_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/funny_crow_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/funny_crow_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/funny_crow_evolved_front.png</div></div>
-    <div class="pic"><img src="img/funny_crow_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/funny_crow_evolved_back.png</div></div>
+    <div class="pic"><img src="img/funny_crow_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/funny_crow_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1568,7 +1568,7 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
               <td>乌鸦讲出一个超级笑话，造成攻击力 140% 的伤害。并施加魅惑：1 回合不能出手。同时施加混乱：2 回合，有概率打空。</td>
               <td>5 级进化解锁（设计稿，尚未接入游戏）</td>
               <td>36</td>
-              <td><span class="muted">暂无（anim=super_joke）</span></td>
+              <td><span class="muted">暂无</span></td>
             </tr><tr>
               <td>技能 3</td>
               <td><b>咚咚鼓</b><div class="muted">已有</div></td>
@@ -1594,8 +1594,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/bubble_imp_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/bubble_imp_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/bubble_imp_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/bubble_imp_evolved_front.png</div></div>
-    <div class="pic"><img src="img/bubble_imp_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/bubble_imp_evolved_back.png</div></div>
+    <div class="pic"><img src="img/bubble_imp_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/bubble_imp_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1657,8 +1657,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/boo_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/boo_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/boo_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">out_art/boo_evolved_front.png</div></div>
-    <div class="pic"><img src="img/boo_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">out_art/boo_evolved_back.png</div></div>
+    <div class="pic"><img src="img/boo_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/boo_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1720,8 +1720,8 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
   <div class="gallery">
     <div class="pic"><img src="img/duck_front.png" alt="普通正面"><div class="plab">普通正面</div></div>
     <div class="pic"><img src="img/duck_back.png" alt="战斗背影"><div class="plab">战斗背影</div></div>
-    <div class="pic"><img src="img/duck_evo_front.png" alt="进化正面"><div class="plab">进化正面</div><div class="inote">approved/yellow_duck_evolved_front.png</div></div>
-    <div class="pic"><img src="img/duck_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div><div class="inote">approved/yellow_duck_evolved_back.png</div></div>
+    <div class="pic"><img src="img/duck_evo_front.png" alt="进化正面"><div class="plab">进化正面</div></div>
+    <div class="pic"><img src="img/duck_evo_back.png" alt="进化战斗背影"><div class="plab">进化战斗背影</div></div>
   </div>
   <div class="grid2">
     <section>
@@ -1771,4 +1771,12 @@ footer{padding:20px 16px 40px;color:var(--muted);font-size:12px;text-align:cente
 </article>
 </main>
 <footer>noindex · 本地预览页 · 未推送</footer>
+<script>
+(function(){
+  var top=document.querySelector('header.top');
+  function setH(){ if(top) document.documentElement.style.setProperty('--topH', top.offsetHeight+'px'); }
+  setH(); window.addEventListener('resize', setH);
+  window.addEventListener('load', function(){ setH(); if(location.hash){ var el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); } });
+})();
+</script>
 </body></html>
